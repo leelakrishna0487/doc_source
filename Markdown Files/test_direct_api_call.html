@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Direct API Test</title>
+</head>
+<body>
+    <h1>Direct API Test</h1>
+    <button onclick="testAPI()">Test API Call</button>
+    <div id="results"></div>
+
+    <script>
+        async function testAPI() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '<p>Testing API calls...</p>';
+            
+            const baseURL = 'http://localhost:8000';
+            const endpoints = [
+                '/api/jobs',
+                '/api/crawlmaster/jobs',
+                '/api/dociq/jobs',
+                '/api/integration/jobs'
+            ];
+            
+            const results = [];
+            
+            for (const endpoint of endpoints) {
+                try {
+                    console.log(`Testing ${endpoint}...`);
+                    const response = await fetch(`${baseURL}${endpoint}`, {
+                        method: 'GET',
+                        headers: {
+                            'Cache-Control': 'no-cache',
+                            'Pragma': 'no-cache'
+                        },
+                        cache: 'no-store'
+                    });
+                    
+                    const data = await response.json();
+                    results.push({
+                        endpoint,
+                        status: response.status,
+                        success: response.ok,
+                        data: data
+                    });
+                    
+                    console.log(`${endpoint}: ${response.status}`, data);
+                } catch (error) {
+                    results.push({
+                        endpoint,
+                        status: 'ERROR',
+                        success: false,
+                        error: error.message
+                    });
+                    
+                    console.error(`${endpoint}: ERROR`, error);
+                }
+            }
+            
+            // Display results
+            let html = '<h2>API Test Results:</h2>';
+            results.forEach(result => {
+                html += `
+                    <div style="border: 1px solid #ccc; margin: 10px; padding: 10px;">
+                        <h3>${result.endpoint}</h3>
+                        <p><strong>Status:</strong> ${result.status}</p>
+                        <p><strong>Success:</strong> ${result.success}</p>
+                        ${result.error ? `<p><strong>Error:</strong> ${result.error}</p>` : ''}
+                        ${result.data ? `<pre>${JSON.stringify(result.data, null, 2)}</pre>` : ''}
+                    </div>
+                `;
+            });
+            
+            resultsDiv.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

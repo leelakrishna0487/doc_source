@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "name": "Commit Message Generator",
+  "description": "Automatically generates detailed commit messages highlighting the final changes when committing code",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.py",
+      "**/*.js",
+      "**/*.ts",
+      "**/*.md",
+      "**/*.json",
+      "**/*.yaml",
+      "**/*.yml",
+      "**/*.toml",
+      "**/*.txt"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Analyze the recent file changes and generate a detailed commit message that follows conventional commit format. The message should:\n\n1. Use the format: `type(scope): description`\n2. Include appropriate type (feat, fix, docs, refactor, test, etc.)\n3. Specify the scope based on the affected components\n4. Provide a clear, concise description of what changed\n5. If there are multiple significant changes, suggest breaking them into separate commits\n\nFocus on the actual changes made and their impact on the codebase. Consider the project structure with agents, services, models, and API components when determining scope."
+  }
+}

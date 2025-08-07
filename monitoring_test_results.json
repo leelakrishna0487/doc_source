@@ -1,0 +1,760 @@
+{
+  "test_start_time": 1754156304.947159,
+  "health_checks": {
+    "system_health": {
+      "endpoint": "/api/health",
+      "status": "unknown",
+      "response_time": 1.179325819015503,
+      "success": false,
+      "error_message": "Missing keys: ['status']",
+      "details": {
+        "overall_status": "healthy",
+        "timestamp": "2025-08-02T17:38:24.950050+00:00",
+        "system_info": {
+          "app_name": "DocIQ-Crawling Integration System",
+          "app_version": "1.0.0",
+          "environment": "development",
+          "debug_mode": true
+        },
+        "components": {
+          "databases": {
+            "overall_status": "healthy",
+            "timestamp": "2025-08-02T17:38:24.950146+00:00",
+            "databases": {
+              "mongodb": {
+                "name": "MongoDB",
+                "is_healthy": true,
+                "response_time_ms": 11.609,
+                "database": "dociq_crawling_integration",
+                "collections_count": 9,
+                "server_version": "6.0.23",
+                "uptime_seconds": 628550.0,
+                "connections": {
+                  "current": 12,
+                  "available": 838848,
+                  "totalCreated": 1878,
+                  "active": 2,
+                  "threaded": 12,
+                  "exhaustIsMaster": 0,
+                  "exhaustHello": 0,
+                  "awaitingTopologyChanges": 1
+                },
+                "storage_size_mb": 0.05,
+                "data_size_mb": 0.0,
+                "last_check": "2025-08-02T17:38:24.961833+00:00"
+              },
+              "chromadb": {
+                "name": "ChromaDB",
+                "is_healthy": true,
+                "response_time_ms": 1.952,
+                "host": "localhost:8000",
+                "persist_directory": "./data/chromadb",
+                "collections_count": 7,
+                "collections": [
+                  {
+                    "name": "dociq_proxy_statements",
+                    "count": 0,
+                    "metadata": {
+                      "description": "Proxy statement specific embeddings",
+                      "dociq_version": "1.0.0",
+                      "created_at": "2025-07-31T17:40:45.450533+00:00",
+                      "collection_type": "proxy_statement"
+                    }
+                  },
+                  {
+                    "name": "dociq_financial_documents",
+                    "count": 0,
+                    "metadata": {
+                      "description": "Main collection for financial document embeddings",
+                      "dociq_version": "1.0.0",
+                      "collection_type": "financial_documents",
+                      "created_at": "2025-07-28T10:05:31.775854"
+                    }
+                  },
+                  {
+                    "name": "dociq_earnings_reports",
+                    "count": 0,
+                    "metadata": {
+                      "collection_type": "earnings_report",
+                      "description": "Earnings report specific embeddings",
+                      "dociq_version": "1.0.0",
+                      "created_at": "2025-07-31T17:40:45.445484+00:00"
+                    }
+                  },
+                  {
+                    "name": "dociq_balance_sheets",
+                    "count": 0,
+                    "metadata": {
+                      "collection_type": "balance_sheet",
+                      "created_at": "2025-07-28T10:05:31.782309",
+                      "dociq_version": "1.0.0",
+                      "description": "Balance sheet specific embeddings"
+                    }
+                  },
+                  {
+                    "name": "dociq_income_statements",
+                    "count": 0,
+                    "metadata": {
+                      "dociq_version": "1.0.0",
+                      "created_at": "2025-07-28T10:05:31.783165",
+                      "collection_type": "income_statement",
+                      "description": "Income statement specific embeddings"
+                    }
+                  },
+                  {
+                    "name": "dociq_nonexistent_collection",
+                    "count": 0,
+                    "metadata": {
+                      "collection_type": "financial_documents",
+                      "created_at": "2025-07-28T10:16:01.202859",
+                      "dociq_version": "1.0.0"
+                    }
+                  },
+                  {
+                    "name": "dociq_cash_flow_statements",
+                    "count": 0,
+                    "metadata": {
+                      "created_at": "2025-07-28T10:05:31.784075",
+                      "collection_type": "cash_flow_statement",
+                      "description": "Cash flow statement specific embeddings",
+                      "dociq_version": "1.0.0"
+                    }
+                  }
+                ],
+                "last_check": "2025-08-02T17:38:24.963874+00:00"
+              }
+            },
+            "summary": {
+              "total_databases": 2,
+              "healthy_databases": 2,
+              "unhealthy_databases": 0
+            }
+          },
+          "configuration": {
+            "status": "healthy",
+            "validation_summary": {
+              "total_messages": 20,
+              "errors": 0,
+              "warnings": 0,
+              "info": 20,
+              "missing_required": 0,
+              "invalid_values": 0
+            },
+            "errors": 0,
+            "warnings": 0,
+            "missing_required": 0,
+            "timestamp": "2025-08-02T17:38:24.969693+00:00"
+          },
+          "api": {
+            "status": "healthy",
+            "host": "0.0.0.0",
+            "port": 8000,
+            "cors_origins": [
+              "http://localhost:3000",
+              "http://localhost:5173"
+            ],
+            "features_enabled": {
+              "crawling": true,
+              "dociq": true,
+              "pdf_extraction": true,
+              "financial_extraction": true,
+              "embeddings": true,
+              "change_detection": true,
+              "qa": true,
+              "monitoring": true
+            },
+            "timestamp": "2025-08-02T17:38:24.969702+00:00"
+          },
+          "storage": {
+            "status": "healthy",
+            "paths": {
+              "upload_path": {
+                "path": "uploads",
+                "exists": true,
+                "is_directory": true,
+                "readable": true,
+                "writable": true,
+                "status": "healthy"
+              },
+              "raw_files_path": {
+                "path": "downloads/raw",
+                "exists": true,
+                "is_directory": true,
+                "readable": true,
+                "writable": true,
+                "status": "healthy"
+              },
+              "processed_files_path": {
+                "path": "downloads/processed",
+                "exists": true,
+                "is_directory": true,
+                "readable": true,
+                "writable": true,
+                "status": "healthy"
+              },
+              "failed_files_path": {
+                "path": "downloads/failed",
+                "exists": true,
+                "is_directory": true,
+                "readable": true,
+                "writable": true,
+                "status": "healthy"
+              },
+              "metadata_path": {
+                "path": "downloads/metadata",
+                "exists": true,
+                "is_directory": true,
+                "readable": true,
+                "writable": true,
+                "status": "healthy"
+              },
+              "backup_path": {
+                "path": "backups",
+                "exists": true,
+                "is_directory": true,
+                "readable": true,
+                "writable": true,
+                "status": "healthy"
+              },
+              "temp_path": {
+                "path": "temp",
+                "exists": true,
+                "is_directory": true,
+                "readable": true,
+                "writable": true,
+                "status": "healthy"
+              },
+              "chromadb_persist_directory": {
+                "path": "data/chromadb",
+                "exists": true,
+                "is_directory": true,
+                "readable": true,
+                "writable": true,
+                "status": "healthy"
+              }
+            },
+            "summary": {
+              "total_paths": 8,
+              "accessible_paths": 8,
+              "inaccessible_paths": 0,
+              "writable_paths": 8,
+              "readonly_paths": 0
+            },
+            "timestamp": "2025-08-02T17:38:24.969746+00:00"
+          }
+        },
+        "services": {
+          "crawling": {
+            "status": "healthy",
+            "details": {
+              "service": "crawling_service",
+              "status": "healthy",
+              "timestamp": "2025-08-02T17:38:24.970665+00:00",
+              "components": {
+                "event_bus": {
+                  "status": "healthy",
+                  "details": {
+                    "is_running": true,
+                    "subscriber_count": 0,
+                    "event_types": [],
+                    "event_store_size": 0,
+                    "max_event_store_size": 10000,
+                    "timestamp": "2025-08-02T17:38:24.970683+00:00"
+                  }
+                },
+                "database": {
+                  "status": "healthy",
+                  "details": "MongoDB connection successful"
+                },
+                "dociq_service": {
+                  "status": "not_configured",
+                  "details": "DocIQ service not available"
+                }
+              }
+            }
+          },
+          "dociq": {
+            "status": "unhealthy",
+            "error": "name 'get_database' is not defined"
+          },
+          "search": {
+            "status": "unhealthy",
+            "error": "The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable"
+          }
+        },
+        "integrations": {
+          "event_bus": {
+            "status": "healthy",
+            "details": "Event bus available for service coordination"
+          },
+          "api_endpoints": {
+            "status": "healthy",
+            "details": {
+              "total_endpoints": 4,
+              "healthy_endpoints": 4,
+              "endpoints": [
+                {
+                  "name": "crawl_jobs",
+                  "path": "/api/crawl/jobs"
+                },
+                {
+                  "name": "dociq_workflow",
+                  "path": "/api/dociq/workflow"
+                },
+                {
+                  "name": "unified_search",
+                  "path": "/api/search"
+                },
+                {
+                  "name": "health",
+                  "path": "/api/health"
+                }
+              ]
+            }
+          }
+        },
+        "summary": {
+          "total_components": 9,
+          "healthy_components": 7,
+          "unhealthy_components": 2,
+          "degraded_components": 0
+        },
+        "performance": {
+          "max_concurrent_jobs": 5,
+          "max_file_size_mb": 100,
+          "processing_timeout": 3600,
+          "retry_attempts": 3
+        },
+        "metrics": {
+          "system": {
+            "cpu_percent": 28.9,
+            "memory_percent": 85.7,
+            "memory_available_gb": 2.2948760986328125,
+            "disk_percent": 16.0,
+            "disk_free_gb": 55.092796325683594
+          },
+          "process": {
+            "memory_mb": 145.875,
+            "cpu_percent": 0.0,
+            "threads": 38,
+            "open_files": 6
+          },
+          "database": {
+            "error": "name 'get_database' is not defined"
+          }
+        }
+      }
+    },
+    "system_info": {
+      "endpoint": "/api/info",
+      "status": "error",
+      "response_time": 0.005528688430786133,
+      "success": false,
+      "error_message": "500, message='Attempt to decode JSON with unexpected mimetype: text/plain; charset=utf-8', url='http://0.0.0.0:8000/api/info'",
+      "details": {}
+    },
+    "crawlmaster_health": {
+      "endpoint": "/api/crawlmaster/health",
+      "status": "unknown",
+      "response_time": 0.017642974853515625,
+      "success": false,
+      "error_message": "Missing keys: ['status', 'service']",
+      "details": {
+        "overall_status": "healthy",
+        "timestamp": "2025-08-02T17:38:26.149312",
+        "active_jobs": 1,
+        "queued_jobs": 1,
+        "failed_jobs": 0,
+        "system_load": 0.0,
+        "memory_usage_percent": 0.0,
+        "disk_usage_percent": 0.0,
+        "database_status": "unknown",
+        "service_status": {},
+        "crawlmaster_health": {},
+        "dociq_health": {},
+        "integration_health": {}
+      }
+    },
+    "dociq_chromadb": {
+      "endpoint": "/api/dociq/chromadb/status",
+      "status": "healthy",
+      "response_time": 0.0018200874328613281,
+      "success": false,
+      "error_message": "Missing keys: ['collections']",
+      "details": {
+        "is_connected": true,
+        "connection_info": "./data/chromadb",
+        "client_type": "DocIQChromaDBClient",
+        "environment": "development",
+        "configuration": {
+          "host": "localhost",
+          "port": 8000,
+          "persist_directory": "./data/chromadb",
+          "collection_prefix": "dociq",
+          "max_batch_size": 1000
+        },
+        "collections_count": 0,
+        "status": "healthy"
+      }
+    },
+    "integration_monitoring": {
+      "endpoint": "/api/integration/monitoring/health",
+      "status": "unknown",
+      "response_time": 0.0009341239929199219,
+      "success": false,
+      "error_message": "Missing keys: ['status', 'services', 'timestamp']",
+      "details": {
+        "overall_status": "healthy",
+        "components": {
+          "crawlmaster": {
+            "status": "healthy",
+            "last_check": "2025-08-02T17:38:26.152755",
+            "response_time_ms": 45,
+            "active_jobs": 3,
+            "queue_size": 12,
+            "details": {
+              "api_status": "operational",
+              "database_status": "operational",
+              "worker_status": "operational"
+            }
+          },
+          "dociq": {
+            "status": "healthy",
+            "last_check": "2025-08-02T17:38:26.152766",
+            "response_time_ms": 67,
+            "active_jobs": 2,
+            "queue_size": 8,
+            "details": {
+              "api_status": "operational",
+              "chromadb_status": "operational",
+              "llm_status": "operational",
+              "extraction_service": "operational"
+            }
+          },
+          "integration": {
+            "status": "healthy",
+            "last_check": "2025-08-02T17:38:26.152771",
+            "response_time_ms": 32,
+            "active_jobs": 1,
+            "queue_size": 5,
+            "details": {
+              "workflow_engine": "operational",
+              "job_coordinator": "operational",
+              "monitoring_service": "operational"
+            }
+          },
+          "database": {
+            "status": "healthy",
+            "last_check": "2025-08-02T17:38:26.152775",
+            "response_time_ms": 15,
+            "connections": 25,
+            "max_connections": 100,
+            "details": {
+              "mongodb_status": "operational",
+              "chromadb_status": "operational",
+              "connection_pool": "healthy"
+            }
+          },
+          "external_services": {
+            "status": "healthy",
+            "last_check": "2025-08-02T17:38:26.152779",
+            "response_time_ms": 120,
+            "details": {
+              "llm_provider": "operational",
+              "embedding_service": "operational",
+              "notification_service": "operational"
+            }
+          }
+        },
+        "last_updated": "2025-08-02T17:38:26.152800",
+        "uptime_seconds": 10,
+        "version": "1.0.0"
+      }
+    }
+  },
+  "monitoring_endpoints": {
+    "integration_metrics": {
+      "success": true,
+      "response_time": 0.0006830692291259766,
+      "data": {
+        "timestamp": "2025-08-02T17:38:26.153683",
+        "crawlmaster_metrics": {
+          "total_jobs": 1250,
+          "active_jobs": 3,
+          "completed_jobs_24h": 45,
+          "failed_jobs_24h": 2,
+          "average_job_duration_minutes": 12.5,
+          "urls_processed_24h": 2340,
+          "documents_discovered_24h": 890,
+          "success_rate_24h": 95.6,
+          "queue_size": 12,
+          "worker_utilization": 0.75
+        },
+        "dociq_metrics": {
+          "total_extractions": 3450,
+          "active_extractions": 2,
+          "completed_extractions_24h": 67,
+          "failed_extractions_24h": 3,
+          "average_extraction_time_minutes": 8.2,
+          "documents_processed_24h": 67,
+          "confidence_score_average": 0.92,
+          "success_rate_24h": 95.5,
+          "chromadb_documents": 15670,
+          "embedding_queue_size": 8
+        },
+        "integration_metrics": {
+          "total_integration_jobs": 234,
+          "active_integration_jobs": 1,
+          "completed_integrations_24h": 12,
+          "failed_integrations_24h": 1,
+          "average_integration_time_minutes": 25.3,
+          "end_to_end_success_rate": 92.3,
+          "workflow_queue_size": 5,
+          "coordination_overhead_seconds": 45.2
+        },
+        "resource_usage": {
+          "cpu_usage_percent": 45.2,
+          "memory_usage_percent": 67.8,
+          "disk_usage_percent": 34.1,
+          "network_io_mbps": 12.5,
+          "database_connections": 25,
+          "active_threads": 48,
+          "queue_memory_mb": 156.7
+        },
+        "performance_metrics": {
+          "api_response_time_ms": {
+            "crawlmaster": 45.2,
+            "dociq": 67.1,
+            "integration": 32.8,
+            "monitoring": 15.3
+          },
+          "throughput_per_minute": {
+            "crawl_jobs": 3.2,
+            "dociq_extractions": 4.8,
+            "integration_jobs": 0.8
+          },
+          "error_rates_percent": {
+            "crawlmaster": 2.1,
+            "dociq": 1.8,
+            "integration": 3.2
+          }
+        }
+      },
+      "missing_keys": [
+        "system_metrics",
+        "service_metrics"
+      ],
+      "status_code": 200
+    },
+    "active_jobs": {
+      "success": false,
+      "response_time": 0.0010569095611572266,
+      "error": "HTTP 500",
+      "status_code": 500
+    }
+  },
+  "service_dependencies": {
+    "mongodb": {
+      "status": "error",
+      "details": {
+        "error": "HTTP 500"
+      }
+    },
+    "chromadb": {
+      "status": "healthy",
+      "details": {
+        "is_connected": true,
+        "connection_info": "./data/chromadb",
+        "client_type": "DocIQChromaDBClient",
+        "environment": "development",
+        "configuration": {
+          "host": "localhost",
+          "port": 8000,
+          "persist_directory": "./data/chromadb",
+          "collection_prefix": "dociq",
+          "max_batch_size": 1000
+        },
+        "collections_count": 0,
+        "status": "healthy"
+      }
+    }
+  },
+  "cross_system_monitoring": {
+    "integration_health": {
+      "success": true,
+      "status": null,
+      "services": {},
+      "details": {
+        "overall_status": "healthy",
+        "components": {
+          "crawlmaster": {
+            "status": "healthy",
+            "last_check": "2025-08-02T17:38:26.161137",
+            "response_time_ms": 45,
+            "active_jobs": 3,
+            "queue_size": 12,
+            "details": {
+              "api_status": "operational",
+              "database_status": "operational",
+              "worker_status": "operational"
+            }
+          },
+          "dociq": {
+            "status": "healthy",
+            "last_check": "2025-08-02T17:38:26.161146",
+            "response_time_ms": 67,
+            "active_jobs": 2,
+            "queue_size": 8,
+            "details": {
+              "api_status": "operational",
+              "chromadb_status": "operational",
+              "llm_status": "operational",
+              "extraction_service": "operational"
+            }
+          },
+          "integration": {
+            "status": "healthy",
+            "last_check": "2025-08-02T17:38:26.161149",
+            "response_time_ms": 32,
+            "active_jobs": 1,
+            "queue_size": 5,
+            "details": {
+              "workflow_engine": "operational",
+              "job_coordinator": "operational",
+              "monitoring_service": "operational"
+            }
+          },
+          "database": {
+            "status": "healthy",
+            "last_check": "2025-08-02T17:38:26.161152",
+            "response_time_ms": 15,
+            "connections": 25,
+            "max_connections": 100,
+            "details": {
+              "mongodb_status": "operational",
+              "chromadb_status": "operational",
+              "connection_pool": "healthy"
+            }
+          },
+          "external_services": {
+            "status": "healthy",
+            "last_check": "2025-08-02T17:38:26.161155",
+            "response_time_ms": 120,
+            "details": {
+              "llm_provider": "operational",
+              "embedding_service": "operational",
+              "notification_service": "operational"
+            }
+          }
+        },
+        "last_updated": "2025-08-02T17:38:26.161167",
+        "uptime_seconds": 10,
+        "version": "1.0.0"
+      }
+    },
+    "metrics_collection": {
+      "success": true,
+      "metrics_available": [
+        "timestamp",
+        "crawlmaster_metrics",
+        "dociq_metrics",
+        "integration_metrics",
+        "resource_usage",
+        "performance_metrics"
+      ],
+      "details": {
+        "timestamp": "2025-08-02T17:38:26.161777",
+        "crawlmaster_metrics": {
+          "total_jobs": 1250,
+          "active_jobs": 3,
+          "completed_jobs_24h": 45,
+          "failed_jobs_24h": 2,
+          "average_job_duration_minutes": 12.5,
+          "urls_processed_24h": 2340,
+          "documents_discovered_24h": 890,
+          "success_rate_24h": 95.6,
+          "queue_size": 12,
+          "worker_utilization": 0.75
+        },
+        "dociq_metrics": {
+          "total_extractions": 3450,
+          "active_extractions": 2,
+          "completed_extractions_24h": 67,
+          "failed_extractions_24h": 3,
+          "average_extraction_time_minutes": 8.2,
+          "documents_processed_24h": 67,
+          "confidence_score_average": 0.92,
+          "success_rate_24h": 95.5,
+          "chromadb_documents": 15670,
+          "embedding_queue_size": 8
+        },
+        "integration_metrics": {
+          "total_integration_jobs": 234,
+          "active_integration_jobs": 1,
+          "completed_integrations_24h": 12,
+          "failed_integrations_24h": 1,
+          "average_integration_time_minutes": 25.3,
+          "end_to_end_success_rate": 92.3,
+          "workflow_queue_size": 5,
+          "coordination_overhead_seconds": 45.2
+        },
+        "resource_usage": {
+          "cpu_usage_percent": 45.2,
+          "memory_usage_percent": 67.8,
+          "disk_usage_percent": 34.1,
+          "network_io_mbps": 12.5,
+          "database_connections": 25,
+          "active_threads": 48,
+          "queue_memory_mb": 156.7
+        },
+        "performance_metrics": {
+          "api_response_time_ms": {
+            "crawlmaster": 45.2,
+            "dociq": 67.1,
+            "integration": 32.8,
+            "monitoring": 15.3
+          },
+          "throughput_per_minute": {
+            "crawl_jobs": 3.2,
+            "dociq_extractions": 4.8,
+            "integration_jobs": 0.8
+          },
+          "error_rates_percent": {
+            "crawlmaster": 2.1,
+            "dociq": 1.8,
+            "integration": 3.2
+          }
+        }
+      }
+    },
+    "active_jobs_monitoring": {
+      "success": false,
+      "error": "HTTP 500"
+    }
+  },
+  "summary": {
+    "health_checks": {
+      "successful": 0,
+      "total": 5,
+      "success_rate": 0.0
+    },
+    "monitoring_endpoints": {
+      "successful": 1,
+      "total": 2,
+      "success_rate": 50.0
+    },
+    "service_dependencies": {
+      "healthy": 0,
+      "total": 2,
+      "health_rate": 0.0
+    },
+    "cross_system_monitoring": {
+      "successful": 2,
+      "total": 3,
+      "success_rate": 66.66666666666666
+    },
+    "overall_health": false
+  },
+  "test_end_time": 1754156306.1626282,
+  "total_test_duration": 1.2154691219329834
+}

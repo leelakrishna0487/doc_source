@@ -1,0 +1,194 @@
+{
+  "test_start_time": 1754156132.2704031,
+  "endpoint_tests": {
+    "root": {
+      "response_time": 0.006847858428955078,
+      "success": true,
+      "endpoint": "/",
+      "method": "GET"
+    },
+    "system_info": {
+      "response_time": 0.0029811859130859375,
+      "success": false,
+      "endpoint": "/api/info",
+      "method": "GET"
+    },
+    "health": {
+      "response_time": 1.1963458061218262,
+      "success": true,
+      "endpoint": "/api/health",
+      "method": "GET"
+    },
+    "crawlmaster_jobs": {
+      "response_time": 0.0026030540466308594,
+      "success": false,
+      "endpoint": "/api/crawlmaster/jobs",
+      "method": "GET"
+    },
+    "crawlmaster_health": {
+      "response_time": 0.03732800483703613,
+      "success": true,
+      "endpoint": "/api/crawlmaster/health",
+      "method": "GET"
+    },
+    "dociq_jobs": {
+      "response_time": 0.003713846206665039,
+      "success": false,
+      "endpoint": "/api/dociq/jobs",
+      "method": "GET"
+    },
+    "dociq_settings": {
+      "response_time": 0.0011091232299804688,
+      "success": false,
+      "endpoint": "/api/dociq/settings",
+      "method": "GET"
+    },
+    "dociq_documents": {
+      "response_time": 0.0033800601959228516,
+      "success": true,
+      "endpoint": "/api/dociq/documents",
+      "method": "GET"
+    },
+    "dociq_chromadb": {
+      "response_time": 0.001786947250366211,
+      "success": true,
+      "endpoint": "/api/dociq/chromadb/status",
+      "method": "GET"
+    },
+    "integration_jobs": {
+      "response_time": 0.0011129379272460938,
+      "success": false,
+      "endpoint": "/api/integration/jobs",
+      "method": "GET"
+    },
+    "integration_workflows": {
+      "response_time": 0.0011830329895019531,
+      "success": false,
+      "endpoint": "/api/integration/workflows",
+      "method": "GET"
+    },
+    "integration_monitoring": {
+      "response_time": 0.0012519359588623047,
+      "success": true,
+      "endpoint": "/api/integration/monitoring/health",
+      "method": "GET"
+    }
+  },
+  "load_tests": {
+    "health": {
+      "avg_response_time": 3.295743131637573,
+      "min_response_time": 1.0561010837554932,
+      "max_response_time": 5.119368076324463,
+      "p95_response_time": 5.121734750270844,
+      "p99_response_time": 5.1240488314628605,
+      "requests_per_second": 0.958113378035045,
+      "success_count": 10,
+      "error_count": 0,
+      "total_requests": 10
+    },
+    "system_info": {
+      "avg_response_time": 0.013796703675213982,
+      "min_response_time": 0.0026428699493408203,
+      "max_response_time": 0.04572892189025879,
+      "p95_response_time": 0.019998550415039062,
+      "p99_response_time": 0.042125697135925295,
+      "requests_per_second": 42.14138512212078,
+      "success_count": 0,
+      "error_count": 425,
+      "total_requests": 425
+    },
+    "crawlmaster_jobs": {
+      "avg_response_time": 0.006488267753435218,
+      "min_response_time": 0.0013968944549560547,
+      "max_response_time": 0.05592226982116699,
+      "p95_response_time": 0.011299967765808105,
+      "p99_response_time": 0.05447221517562866,
+      "requests_per_second": 45.89679659420992,
+      "success_count": 0,
+      "error_count": 460,
+      "total_requests": 460
+    },
+    "dociq_jobs": {
+      "avg_response_time": 0.012369522383046705,
+      "min_response_time": 0.0032508373260498047,
+      "max_response_time": 0.049772024154663086,
+      "p95_response_time": 0.018943417072296142,
+      "p99_response_time": 0.04103522062301636,
+      "requests_per_second": 42.96096202979466,
+      "success_count": 0,
+      "error_count": 430,
+      "total_requests": 430
+    },
+    "integration_monitoring": {
+      "avg_response_time": 0.0036933156063682156,
+      "min_response_time": 0.0006880760192871094,
+      "max_response_time": 0.011349201202392578,
+      "p95_response_time": 0.007224273681640625,
+      "p99_response_time": 0.009040288925170899,
+      "requests_per_second": 47.076887574533,
+      "success_count": 475,
+      "error_count": 0,
+      "total_requests": 475
+    }
+  },
+  "concurrent_job_test": {
+    "total_jobs": 8,
+    "successful_jobs": 0,
+    "failed_jobs": 8,
+    "creation_time_seconds": 0.04456806182861328,
+    "jobs_per_second": 179.50073823636401,
+    "job_details": [],
+    "errors": [
+      {
+        "index": 0,
+        "error": "{'success': False, 'domain': 'crawlmaster', 'job_data': {'job_name': 'Crawl Job 1', 'urls': ['https://httpbin.org/json'], 'priority': 'normal'}, 'response': {'detail': \"Failed to create crawling job: 'NoneType' object has no attribute 'insert_one'\"}, 'status_code': 500}"
+      },
+      {
+        "index": 1,
+        "error": "{'success': False, 'domain': 'crawlmaster', 'job_data': {'job_name': 'Crawl Job 2', 'urls': ['https://httpbin.org/json'], 'priority': 'normal'}, 'response': {'detail': \"Failed to create crawling job: 'NoneType' object has no attribute 'insert_one'\"}, 'status_code': 500}"
+      },
+      {
+        "index": 2,
+        "error": "{'success': False, 'domain': 'crawlmaster', 'job_data': {'job_name': 'Crawl Job 3', 'urls': ['https://httpbin.org/json'], 'priority': 'normal'}, 'response': {'detail': \"Failed to create crawling job: 'NoneType' object has no attribute 'insert_one'\"}, 'status_code': 500}"
+      },
+      {
+        "index": 3,
+        "error": "{'success': False, 'domain': 'dociq', 'job_data': {'job_name': 'DocIQ Job 1', 'document_type': 'financial', 'priority': 'normal'}, 'error': \"500, message='Attempt to decode JSON with unexpected mimetype: text/plain; charset=utf-8', url='http://0.0.0.0:8000/api/dociq/jobs/'\"}"
+      },
+      {
+        "index": 4,
+        "error": "{'success': False, 'domain': 'dociq', 'job_data': {'job_name': 'DocIQ Job 2', 'document_type': 'financial', 'priority': 'normal'}, 'error': \"500, message='Attempt to decode JSON with unexpected mimetype: text/plain; charset=utf-8', url='http://0.0.0.0:8000/api/dociq/jobs/'\"}"
+      },
+      {
+        "index": 5,
+        "error": "{'success': False, 'domain': 'dociq', 'job_data': {'job_name': 'DocIQ Job 3', 'document_type': 'financial', 'priority': 'normal'}, 'error': \"500, message='Attempt to decode JSON with unexpected mimetype: text/plain; charset=utf-8', url='http://0.0.0.0:8000/api/dociq/jobs/'\"}"
+      },
+      {
+        "index": 6,
+        "error": "{'success': False, 'domain': 'integration', 'job_data': {'job_name': 'Integration Job 1', 'crawl_config': {'job_name': 'Performance Test Crawl Job', 'urls': ['https://httpbin.org/json'], 'priority': 'normal'}, 'dociq_config': {'job_name': 'Performance Test DocIQ Job', 'document_type': 'financial', 'priority': 'normal'}, 'priority': 'normal'}, 'response': {'detail': \"Failed to create integration job: app.models.pydantic.integration_models.CrawlJobConfig() got multiple values for keyword argument 'job_name'\"}, 'status_code': 500}"
+      },
+      {
+        "index": 7,
+        "error": "{'success': False, 'domain': 'integration', 'job_data': {'job_name': 'Integration Job 2', 'crawl_config': {'job_name': 'Performance Test Crawl Job', 'urls': ['https://httpbin.org/json'], 'priority': 'normal'}, 'dociq_config': {'job_name': 'Performance Test DocIQ Job', 'document_type': 'financial', 'priority': 'normal'}, 'priority': 'normal'}, 'response': {'detail': \"Failed to create integration job: app.models.pydantic.integration_models.CrawlJobConfig() got multiple values for keyword argument 'job_name'\"}, 'status_code': 500}"
+      }
+    ]
+  },
+  "system_metrics": {
+    "cpu": {
+      "avg_percent": 33.51923076923077,
+      "max_percent": 46.9,
+      "min_percent": 26.8
+    },
+    "memory": {
+      "avg_percent": 85.46923076923076,
+      "max_percent": 86.5,
+      "min_percent": 84.5,
+      "avg_used_mb": 6803.698317307692,
+      "max_used_mb": 7044.578125
+    },
+    "sample_count": 26,
+    "monitoring_duration": 50.2028911113739
+  },
+  "test_end_time": 1754156184.4841669,
+  "total_test_duration": 52.21376371383667
+}

@@ -1,0 +1,112 @@
+{
+  "timestamp": "2025-08-02T22:16:52.461640",
+  "api_health": "PASS",
+  "crawlmaster": {
+    "job_creation": {
+      "status": "FAIL",
+      "details": "Status: 500, Response: {\"detail\":\"Failed to create crawling job: 'NoneType' object has no attribute 'insert_one'\"}"
+    },
+    "job_listing": {
+      "status": "FAIL",
+      "details": "Status: 500"
+    }
+  },
+  "dociq": {
+    "settings": {
+      "status": "FAIL",
+      "details": "Status: 500"
+    },
+    "workflow_creation": {
+      "status": "SKIP",
+      "details": "Workflow endpoint not implemented"
+    }
+  },
+  "integration": {
+    "integration_job": {
+      "status": "FAIL",
+      "details": "Status: 500"
+    },
+    "monitoring": {
+      "status": "SKIP",
+      "details": "Monitoring endpoint not implemented"
+    }
+  },
+  "search": {
+    "search": {
+      "status": "FAIL",
+      "details": "Status: 500"
+    }
+  },
+  "error_handling": {
+    "validation_error": {
+      "status": "PASS",
+      "details": "Validation error handled correctly"
+    },
+    "not_found_error": {
+      "status": "PASS",
+      "details": "404 error handled correctly"
+    }
+  },
+  "test_log": [
+    {
+      "test_name": "API Health Check",
+      "status": "PASS",
+      "timestamp": "2025-08-02T22:16:52.429299",
+      "details": "API is running"
+    },
+    {
+      "test_name": "CrawlMaster Job Creation",
+      "status": "FAIL",
+      "timestamp": "2025-08-02T22:16:52.437333",
+      "details": "Status: 500"
+    },
+    {
+      "test_name": "CrawlMaster Job Listing",
+      "status": "FAIL",
+      "timestamp": "2025-08-02T22:16:52.440943",
+      "details": "Status: 500"
+    },
+    {
+      "test_name": "DocIQ Settings",
+      "status": "FAIL",
+      "timestamp": "2025-08-02T22:16:52.442581",
+      "details": "Status: 500"
+    },
+    {
+      "test_name": "DocIQ Workflow Creation",
+      "status": "SKIP",
+      "timestamp": "2025-08-02T22:16:52.444798",
+      "details": "Endpoint not found"
+    },
+    {
+      "test_name": "Integration Job Creation",
+      "status": "FAIL",
+      "timestamp": "2025-08-02T22:16:52.450242",
+      "details": "Status: 500"
+    },
+    {
+      "test_name": "Integration Monitoring",
+      "status": "SKIP",
+      "timestamp": "2025-08-02T22:16:52.451519",
+      "details": "Endpoint not found"
+    },
+    {
+      "test_name": "Unified Search",
+      "status": "FAIL",
+      "timestamp": "2025-08-02T22:16:52.452730",
+      "details": "Status: 500"
+    },
+    {
+      "test_name": "Error Handling - Validation",
+      "status": "PASS",
+      "timestamp": "2025-08-02T22:16:52.454327",
+      "details": "Validation errors handled"
+    },
+    {
+      "test_name": "Error Handling - Not Found",
+      "status": "PASS",
+      "timestamp": "2025-08-02T22:16:52.461616",
+      "details": "404 errors handled"
+    }
+  ]
+}

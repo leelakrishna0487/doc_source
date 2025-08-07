@@ -1,0 +1,40 @@
+# Enhanced requirements with Pydantic AI
+# Core Pydantic AI framework
+pydantic-ai>=0.0.1
+
+# LLM Provider support (handled internally by Pydantic AI)
+# Note: Pydantic AI manages these dependencies internally
+# You only need to set environment variables for API keys
+
+# Core dependencies (existing)
+fastapi>=0.104.0
+pydantic>=2.0.0
+uvicorn>=0.24.0
+python-multipart>=0.0.6
+
+# Database and storage
+pymongo>=4.0.0
+redis>=4.0.0
+
+# Document processing
+crawl4ai>=0.3.0
+pdfplumber>=0.7.0
+beautifulsoup4>=4.12.0
+playwright>=1.40.0
+
+# Testing and development
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+black>=23.0.0
+isort>=5.12.0
+mypy>=1.7.0
+
+# Monitoring (optional - Pydantic Logfire)
+logfire>=0.1.0
+
+# Environment management
+python-dotenv>=1.0.0
+
+# Additional utilities
+aiofiles>=23.0.0
+httpx>=0.25.0

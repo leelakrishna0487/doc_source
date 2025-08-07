@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "name": "Source to Docs Sync",
+  "description": "Monitors all Python source files and configuration files for changes, then prompts to update documentation in README.md or docs/ folder to keep documentation in sync with code changes",
+  "version": "1",
+  "when": {
+    "type": "userTriggered",
+    "patterns": [
+      "app/**/*.py",
+      "*.py",
+      "pyproject.toml",
+      "requirements.txt",
+      ".env",
+      "Makefile",
+      "scripts/**/*.py",
+      "tests/**/*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Source code files have been modified. Please review the changes and update the documentation accordingly:\n\n1. Check if README.md needs updates for:\n   - Installation instructions\n   - Usage examples\n   - API changes\n   - New features or functionality\n\n2. Check if docs/ folder needs updates for:\n   - Architecture documentation\n   - API documentation\n   - Setup guides\n   - User guides\n\n3. Consider updating:\n   - Code examples in documentation\n   - Configuration instructions\n   - Troubleshooting guides\n   - Change history\n\nPlease analyze the modified files and suggest specific documentation updates that should be made to keep the docs in sync with the code changes. This requires manual review and approval before making changes."
+  }
+}
